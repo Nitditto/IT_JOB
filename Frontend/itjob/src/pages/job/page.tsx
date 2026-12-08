@@ -175,7 +175,9 @@ export default function JobDetailPage() {
                             <p className="text-indigo-200 text-base mb-4">{infoCompany.name}</p>
                             <div className="inline-flex items-center gap-1.5 bg-white/15 text-white font-bold px-4 py-2 rounded-xl text-base">
                                 <DollarSign size={16} />
-                                {infoJob.minSalary.toLocaleString() + "$ - " + infoJob.maxSalary.toLocaleString() + "$"}
+                                {(infoJob as any).salaryNegotiable || infoJob.minSalary == null || infoJob.maxSalary == null
+                                    ? "Thương lượng"
+                                    : `${infoJob.minSalary.toLocaleString()} - ${infoJob.maxSalary.toLocaleString()}$`}
                             </div>
                         </motion.div>
                     </div>

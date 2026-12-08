@@ -121,7 +121,9 @@ export default function CompanyJobList() {
                     </h3>
 
                     <div className="font-semibold text-[15px] text-emerald-600 mb-4">
-                      {value.minSalary.toLocaleString() + "$ - " + value.maxSalary.toLocaleString() + "$"}
+                      {value.minSalary != null && value.maxSalary != null
+                        ? value.minSalary.toLocaleString() + "$ - " + value.maxSalary.toLocaleString() + "$"
+                        : "Thương lượng"}
                     </div>
                     
                     <div className="flex flex-wrap gap-2 mb-2">

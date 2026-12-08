@@ -39,7 +39,9 @@ export const CardJobItem = ({ jobInfo }: { jobInfo: any }) => {
 
           <div className="mb-5 inline-flex items-center gap-1.5 rounded-md bg-indigo-50 px-3 py-1 text-sm font-semibold text-indigo-700 dark:bg-indigo-950/30 dark:text-indigo-400">
             <DollarSign size={14} strokeWidth={2.5} />
-            {jobInfo.minSalary.toLocaleString()} - {jobInfo.maxSalary.toLocaleString()}$
+            {jobInfo.salaryNegotiable || jobInfo.minSalary == null || jobInfo.maxSalary == null
+              ? "Thương lượng"
+              : `${jobInfo.minSalary.toLocaleString()} - ${jobInfo.maxSalary.toLocaleString()}${jobInfo.salaryCurrency || "$"}`}
           </div>
 
           <div className="grid grid-cols-1 gap-2.5 border-t border-slate-100 pt-5 text-xs font-medium text-slate-600 dark:border-slate-800 dark:text-slate-400">

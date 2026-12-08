@@ -73,7 +73,9 @@ export default function UserManageCVListPage() {
                     </h3>
 
                     <div className="font-semibold text-[15px] text-emerald-600 mb-4">
-                      {data.minSalary.toLocaleString()}$ - {data.maxSalary.toLocaleString()}$
+                      {data.minSalary != null && data.maxSalary != null
+                        ? `${data.minSalary.toLocaleString()}$ - ${data.maxSalary.toLocaleString()}$`
+                        : "Thương lượng"}
                     </div>
 
                     <div className="flex flex-wrap gap-x-4 gap-y-2 mt-auto">

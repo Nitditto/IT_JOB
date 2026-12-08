@@ -26,7 +26,9 @@ export const CardJobRow = ({ jobInfo }: { jobInfo: any }) => {
       <div className="hidden shrink-0 items-center gap-4 text-sm text-slate-600 dark:text-slate-400 md:flex">
         <span className="inline-flex min-w-40 items-center gap-1 whitespace-nowrap font-semibold text-indigo-700 dark:text-indigo-400">
           <DollarSign size={14} />
-          {jobInfo.minSalary.toLocaleString()} - {jobInfo.maxSalary.toLocaleString()}$
+          {jobInfo.salaryNegotiable || jobInfo.minSalary == null || jobInfo.maxSalary == null
+            ? "Thương lượng"
+            : `${jobInfo.minSalary.toLocaleString()} - ${jobInfo.maxSalary.toLocaleString()}${jobInfo.salaryCurrency || "$"}`}
         </span>
         <div className="w-36 space-y-0.5">
           <span className="flex items-center gap-1">

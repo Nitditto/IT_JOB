@@ -14,7 +14,7 @@ interface SimilarJobsProps {
 }
 
 function formatSalary(job: JobCard): string {
-  if (job.salaryNegotiable) return "Thương lượng";
+  if (job.salaryNegotiable || job.minSalary == null || job.maxSalary == null) return "Thương lượng";
   return `${job.minSalary.toLocaleString()} - ${job.maxSalary.toLocaleString()}${job.salaryCurrency || "$"}`;
 }
 

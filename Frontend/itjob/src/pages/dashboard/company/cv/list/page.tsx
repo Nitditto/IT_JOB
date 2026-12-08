@@ -108,7 +108,7 @@ export default function CompanyManageCVListPage() {
                             <div className="font-bold text-lg text-blue-600 col-span-2">{jobInfo.name}</div>
                             <div className="flex items-center gap-2"><FaUserTie/> {translation[jobInfo["position"]]}</div>
                             <div className="flex items-center gap-2"><FaBriefcase/> {translation[jobInfo["workstyle"]]}</div>
-                            <div className="flex items-center gap-2"><span className="font-semibold">Lương:</span> {jobInfo.minSalary.toLocaleString()}$ - {jobInfo.maxSalary.toLocaleString()}$</div>
+                            <div className="flex items-center gap-2"><span className="font-semibold">Lương:</span> {jobInfo.minSalary != null && jobInfo.maxSalary != null ? `${jobInfo.minSalary.toLocaleString()}$ - ${jobInfo.maxSalary.toLocaleString()}$` : "Thương lượng"}</div>
                             <div className="flex items-center gap-2"><FaGlobe/> {jobInfo.location?.name}</div>
                             <div className="col-span-2 mt-2">
                                 <span className="font-semibold">Công nghệ: </span> 
