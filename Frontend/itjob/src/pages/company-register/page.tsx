@@ -19,9 +19,9 @@ export default function CompanyRegisterPage() {
 
     const formSubmission = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        let emailChecker = validate(data.email, [validateEmpty("Vui lòng nhập email công ty!"), validateEmail]);
-        let passwordChecker = validate(data.password, [validateEmpty("Vui lòng nhập mật khẩu!"), validatePassword]);
-        let nameChecker = validate(data.name, [validateEmpty("Vui lòng nhập tên công ty!")]);
+        const emailChecker = validate(data.email, [validateEmpty("Vui lòng nhập email công ty!"), validateEmail]);
+        const passwordChecker = validate(data.password, [validateEmpty("Vui lòng nhập mật khẩu!"), validatePassword]);
+        const nameChecker = validate(data.name, [validateEmpty("Vui lòng nhập tên công ty!")]);
 
         if (!emailChecker.status || !passwordChecker.status || !nameChecker.status) {
             dispatch({ type: "VALIDATE_FAILURE", payload: { email: emailChecker.reason, password: passwordChecker.reason, name: nameChecker.reason } });

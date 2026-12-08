@@ -148,11 +148,12 @@ export default function SearchPage() {
                         label = `Lương từ: ${value}$`;
                         icon = <DollarSign size={12} />;
                         break;
-                      case 'maxSalary':
+                      case 'maxSalary': {
                         const min = searchParams.get('minSalary');
                         label = min ? `Lương: ${min}$ - ${value}$` : `Lương đến: ${value}$`;
                         icon = <DollarSign size={12} />;
                         break;
+                      }
                       case 'tags':
                         label = `Lĩnh vực: ${value}`;
                         icon = <Tag size={12} />;

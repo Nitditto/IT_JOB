@@ -31,7 +31,7 @@ export function validateEmptyList(reason: string): ValidationRule {
 export function validateLowerBound(bound: number, reason: string): ValidationRule {
   return (value: string): ValidationResult => {
     try {
-      let valueNum = parseInt(value);
+      const valueNum = parseInt(value);
           if (valueNum <= bound) {
     return {
       status: false,
@@ -108,7 +108,7 @@ export const validatePassword = (password: string): ValidationResult => {
 
 export function validate(value: string, rules: ValidationRule[]): ValidationResult {
   for (const rule of rules) {
-    let result = rule(value);
+    const result = rule(value);
 
     if (!result.status) {
       return result

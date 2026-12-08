@@ -27,17 +27,17 @@ export default function LoginPage() {
     const [searchParams, setSearchParams] = useSearchParams();
     useEffect(() => {
         document.title = 'Đăng nhập';
-        let userType = searchParams.get("type");
+        const userType = searchParams.get("type");
         setIsUser(userType == "company" ? false : true);
     }, [])
 
     const formSubmission = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        let emailChecker = validate(
+        const emailChecker = validate(
             data.email,
             [validateEmpty("Hãy nhập email của bạn!"), validateEmail]
         )
-        let passwordChecker = validate(
+        const passwordChecker = validate(
             data.password,
             [validateEmpty("Hãy nhập mật khẩu của bạn!")]
         )
@@ -54,7 +54,7 @@ export default function LoginPage() {
         dispatch({ type: "SUBMIT_START" });
 
         try {
-            let response = await api.post(`/auth/login`, {
+            const response = await api.post(`/auth/login`, {
                 ...data
             })
             const { token } = response.data;

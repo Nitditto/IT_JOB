@@ -26,21 +26,21 @@ export default function RegisterPage() {
     const formSubmission = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
 
-        let emailChecker = validate(
+        const emailChecker = validate(
             data.email, 
             [
                 validateEmpty("Vui lòng nhập email của bạn!"), 
                 validateEmail
             ]
         );
-        let passwordChecker = validate(
+        const passwordChecker = validate(
             data.password,
             [
                 validateEmpty("Vui lòng nhập mật khẩu của bạn!"),
                 validatePassword
             ]
         )
-        let nameChecker = validate(
+        const nameChecker = validate(
             data.name,
             [
                 validateEmpty("Vui lòng nhập tên của bạn!")

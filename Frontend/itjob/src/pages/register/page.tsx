@@ -18,9 +18,9 @@ export default function RegisterPage() {
 
     const formSubmission = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        let emailChecker = validate(data.email, [validateEmpty("Vui lòng nhập email của bạn!"), validateEmail]);
-        let passwordChecker = validate(data.password, [validateEmpty("Vui lòng nhập mật khẩu của bạn!"), validatePassword]);
-        let nameChecker = validate(data.name, [validateEmpty("Vui lòng nhập tên của bạn!")]);
+        const emailChecker = validate(data.email, [validateEmpty("Vui lòng nhập email của bạn!"), validateEmail]);
+        const passwordChecker = validate(data.password, [validateEmpty("Vui lòng nhập mật khẩu của bạn!"), validatePassword]);
+        const nameChecker = validate(data.name, [validateEmpty("Vui lòng nhập tên của bạn!")]);
 
         if (!emailChecker.status || !passwordChecker.status || !nameChecker.status) {
             dispatch({ type: "VALIDATE_FAILURE", payload: { email: emailChecker.reason, password: passwordChecker.reason, name: nameChecker.reason } });
