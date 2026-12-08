@@ -76,7 +76,7 @@ class CvLifecycleIntegrationTest extends BasePostgresIntegrationTest {
     @Test
     void concurrentApplicationsAreAllCounted() throws Exception {
         final Job job = this.newJob(this.newAccount(UserRole.ROLE_COMPANY), JobStatus.published, null);
-        final int applicants = 8;
+        final int applicants = 50;
         final List<Account> candidates = new ArrayList<>();
         for (int i = 0; i < applicants; i++) {
             candidates.add(this.newAccount(UserRole.ROLE_USER));

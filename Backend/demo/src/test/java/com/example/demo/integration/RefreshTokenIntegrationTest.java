@@ -3,6 +3,7 @@ package com.example.demo.integration;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.Callable;
@@ -67,7 +68,7 @@ class RefreshTokenIntegrationTest extends BasePostgresIntegrationTest {
     @Test
     void concurrentRotationOfSameTokenSucceedsOnlyOnce() throws Exception {
         final RefreshToken token = this.refreshTokenService.createRefreshToken(this.newAccount());
-        final int threads = 2;
+        final int threads = 10;
         final ExecutorService executor = Executors.newFixedThreadPool(threads);
         final CountDownLatch ready = new CountDownLatch(threads);
         final CountDownLatch start = new CountDownLatch(1);
@@ -81,7 +82,10 @@ class RefreshTokenIntegrationTest extends BasePostgresIntegrationTest {
                 return false;
             }
         };
-        final List<Future<Boolean>> results = List.of(executor.submit(rotate), executor.submit(rotate));
+        final List<Future<Boolean>> results = new ArrayList<>();
+        for (int i = 0; i < threads; i++) {
+            results.add(executor.submit(rotate));
+        }
         ready.await();
         start.countDown();
 
