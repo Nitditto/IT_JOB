@@ -61,31 +61,31 @@ public class AuthServiceImpl implements AuthService {
     @Override
     @Transactional
     public void changePassword(Account user, ChangePasswordRequest request) {
-        log.info("Attempting password change for user: {}", user.getEmail());
+        log.info("Attempting password change for user: {}", user.getId());
 
         if (!passwordEncoder.matches(request.getOldPassword(), user.getPassword())) {
-            log.warn("Password change failed for user {}: Incorrect current password", user.getEmail());
+            log.warn("Password change failed for user {}: Incorrect current password", user.getId());
             throw new BadRequestException("Mật khẩu hiện tại không chính xác!");
         }
 
         if (!request.getNewPassword().equals(request.getConfirmPassword())) {
-            log.warn("Password change failed for user {}: New passwords do not match", user.getEmail());
+            log.warn("Password change failed for user {}: New passwords do not match", user.getId());
             throw new BadRequestException("Mật khẩu xác nhận không khớp!");
         }
 
         user.setPassword(passwordEncoder.encode(request.getNewPassword()));
         accountRepository.save(user);
         refreshTokenService.revokeAllTokens(user);
-        log.info("Password changed successfully for user: {}", user.getEmail());
+        log.info("Password changed successfully for user: {}", user.getId());
     }
 
     @Override
     @Transactional
     public void deleteAccount(Account user, String password) {
-        log.info("Attempting account deletion for user: {}", user.getEmail());
+        log.info("Attempting account deletion for user: {}", user.getId());
 
         if (!passwordEncoder.matches(password, user.getPassword())) {
-            log.warn("Account deletion failed for user {}: Incorrect password", user.getEmail());
+            log.warn("Account deletion failed for user {}: Incorrect password", user.getId());
             throw new BadRequestException("Mật khẩu không chính xác!");
         }
 
@@ -95,6 +95,6 @@ public class AuthServiceImpl implements AuthService {
             }
         }
         accountRepository.delete(user);
-        log.info("Account deleted successfully for user: {}", user.getEmail());
+        log.info("Account deleted successfully for user: {}", user.getId());
     }
 }

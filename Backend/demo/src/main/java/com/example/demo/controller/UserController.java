@@ -57,7 +57,7 @@ public class UserController {
     @PutMapping("/users/me")
     @PreAuthorize("hasRole('USER')")
     public ResponseEntity<ApiResponse<UserResponse>> editUser(@Valid @RequestBody UserEditRequest request, @AuthenticationPrincipal Account account) {
-        log.info("REST request to edit user profile: {}", account.getEmail());
+        log.info("REST request to edit user profile: {}", account.getId());
         Account updated = userService.editUser(account.getId(), request);
         return ResponseEntity.ok(ApiResponse.success(userService.convertToUser(updated)));
     }
@@ -65,7 +65,7 @@ public class UserController {
     @PutMapping("/companies/me")
     @PreAuthorize("hasRole('COMPANY')")
     public ResponseEntity<ApiResponse<CompanyResponse>> editCompany(@Valid @RequestBody CompanyEditRequest request, @AuthenticationPrincipal Account account) {
-        log.info("REST request to edit company profile: {}", account.getEmail());
+        log.info("REST request to edit company profile: {}", account.getId());
         Account updated = userService.editCompany(account.getId(), request);
         return ResponseEntity.ok(ApiResponse.success(userService.convertToCompany(updated)));
     }

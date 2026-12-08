@@ -120,7 +120,7 @@ public class AuthController {
 
     @GetMapping("/me")
     public ResponseEntity<ApiResponse<AccountResponse>> getCurrentUser(@AuthenticationPrincipal Account currentUser) {
-        log.info("REST request to get current user info: {}", currentUser.getEmail());
+        log.info("REST request to get current user info: {}", currentUser.getId());
         AccountResponse accountResponse = userService.convertToBrief(currentUser);
         return ResponseEntity.ok(ApiResponse.success(accountResponse));
     }
@@ -130,7 +130,7 @@ public class AuthController {
             @Valid @RequestBody ChangePasswordRequest request,
             @AuthenticationPrincipal Account currentUser
     ) {
-        log.info("REST request to change password for user: {}", currentUser.getEmail());
+        log.info("REST request to change password for user: {}", currentUser.getId());
         authService.changePassword(currentUser, request);
         return ResponseEntity.ok(ApiResponse.success(null, "Đổi mật khẩu thành công!"));
     }
@@ -140,7 +140,7 @@ public class AuthController {
             @Valid @RequestBody DeleteAccountRequest request,
             @AuthenticationPrincipal Account currentUser
     ) {
-        log.info("REST request to delete account: {}", currentUser.getEmail());
+        log.info("REST request to delete account: {}", currentUser.getId());
         authService.deleteAccount(currentUser, request.getPassword());
         return ResponseEntity.ok(ApiResponse.success(null, "Đã xóa tài khoản thành công!"));
     }

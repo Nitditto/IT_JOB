@@ -68,7 +68,7 @@ public class UserServiceImpl implements UserService {
         } catch (DataIntegrityViolationException ex) {
             throw new BadRequestException("Email đã được sử dụng!");
         }
-        log.info("User {} registered successfully with ID {}", savedAccount.getEmail(), savedAccount.getId());
+        log.info("User registered successfully with ID {}", savedAccount.getId());
         return savedAccount;
     }
 

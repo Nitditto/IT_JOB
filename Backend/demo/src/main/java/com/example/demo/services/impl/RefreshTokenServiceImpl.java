@@ -39,7 +39,7 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
     @Override
     @Transactional
     public RefreshToken createRefreshToken(Account account) {
-        log.info("Creating new refresh token for user {}", account.getEmail());
+        log.info("Creating new refresh token for user {}", account.getId());
         
         List<RefreshToken> activeTokens = refreshTokenRepository.findAllByAccountAndRevokedFalse(account);
         for (RefreshToken token : activeTokens) {
@@ -57,7 +57,7 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
                 .build();
 
         RefreshToken savedToken = refreshTokenRepository.save(refreshToken);
-        log.info("Refresh token created successfully for user {}", account.getEmail());
+        log.info("Refresh token created successfully for user {}", account.getId());
         return savedToken;
     }
 
@@ -86,7 +86,7 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
                 });
 
         if (oldToken.isRevoked()) {
-            log.error("WARNING: Refresh token reuse detected! Account: {}. Revoking all active tokens.", oldToken.getAccount().getEmail());
+            log.error("WARNING: Refresh token reuse detected! Account: {}. Revoking all active tokens.", oldToken.getAccount().getId());
             List<RefreshToken> activeTokens = refreshTokenRepository.findAllByAccountAndRevokedFalse(oldToken.getAccount());
             for (RefreshToken token : activeTokens) {
                 token.setRevoked(true);
@@ -110,7 +110,7 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
                 .build();
 
         RefreshToken savedNewToken = refreshTokenRepository.save(newToken);
-        log.info("Refresh token rotated successfully. New token issued for user {}", oldToken.getAccount().getEmail());
+        log.info("Refresh token rotated successfully. New token issued for user {}", oldToken.getAccount().getId());
         return savedNewToken;
     }
 

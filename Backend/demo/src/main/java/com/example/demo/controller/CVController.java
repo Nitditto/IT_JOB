@@ -43,7 +43,7 @@ public class CVController {
     @GetMapping("/jobs/{jobID}/cvs/me")
     @PreAuthorize("hasRole('USER')")
     public ResponseEntity<ApiResponse<CVResponse>> getCVFromJob(@PathVariable Long jobID, @AuthenticationPrincipal Account user) {
-        log.info("REST request to get CV for Job {} by user {}", jobID, user.getEmail());
+        log.info("REST request to get CV for Job {} by user {}", jobID, user.getId());
         CV cv = cvService.getCVDetail(jobID, user.getId());
         return ResponseEntity.ok(ApiResponse.success(cvService.toDTO(cv)));
     }
@@ -52,7 +52,7 @@ public class CVController {
     @PostMapping("/jobs/{jobID}/cvs")
     @PreAuthorize("hasRole('USER')")
     public ResponseEntity<ApiResponse<CVResponse>> apply(@PathVariable Long jobID, @Valid @RequestBody CVCreationRequest request, @AuthenticationPrincipal Account account) {
-        log.info("REST request to apply CV for Job {} by user {}", jobID, account.getEmail());
+        log.info("REST request to apply CV for Job {} by user {}", jobID, account.getId());
         CV cv = cvService.addCV(request, account.getId(), jobID);
         return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success(cvService.toDTO(cv)));
     }
@@ -61,7 +61,7 @@ public class CVController {
     @PutMapping("/jobs/{jobID}/cvs")
     @PreAuthorize("hasRole('USER')")
     public ResponseEntity<ApiResponse<CVResponse>> edit(@PathVariable Long jobID, @Valid @RequestBody CVEditRequest request, @AuthenticationPrincipal Account account) {
-        log.info("REST request to edit CV for Job {} by user {}", jobID, account.getEmail());
+        log.info("REST request to edit CV for Job {} by user {}", jobID, account.getId());
         CV cv = cvService.editCV(request, account.getId(), jobID);
         return ResponseEntity.ok(ApiResponse.success(cvService.toDTO(cv)));
     }
@@ -70,7 +70,7 @@ public class CVController {
     @DeleteMapping("/jobs/{jobID}/cvs")
     @PreAuthorize("hasRole('USER')")
     public ResponseEntity<ApiResponse<Void>> delete(@PathVariable Long jobID, @AuthenticationPrincipal Account account) {
-        log.info("REST request to delete CV for Job {} by user {}", jobID, account.getEmail());
+        log.info("REST request to delete CV for Job {} by user {}", jobID, account.getId());
         cvService.deleteCV(jobID, account.getId());
         return ResponseEntity.ok(ApiResponse.success(null, "Đã rút CV thành công!"));
     }
@@ -88,7 +88,7 @@ public class CVController {
     @GetMapping("/cvs")
     @PreAuthorize("hasRole('USER')")
     public ResponseEntity<ApiResponse<List<CVResponse>>> getUserCVs(@AuthenticationPrincipal Account account) {
-        log.info("REST request for Candidate {} to get their CV history", account.getEmail());
+        log.info("REST request for Candidate {} to get their CV history", account.getId());
         List<CVResponse> cvs = cvService.toDTOList(cvService.getCVByUserID(account.getId()));
         return ResponseEntity.ok(ApiResponse.success(cvs));
     }
