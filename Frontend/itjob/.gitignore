@@ -9,8 +9,9 @@ lerna-debug.log*
 
 node_modules
 dist
+build
 dist-ssr
-*.localo
+*.local
 .react-router/
 
 # Editor directories and files
@@ -24,3 +25,6 @@ dist-ssr
 *.sln
 *.sw?
 .env
+.env.local
+.env.*.local
+.eslintcache

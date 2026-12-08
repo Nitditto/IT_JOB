@@ -10,7 +10,9 @@
 # IDE & OS files
 .DS_Store
 .idea/
-.vscode/
+.vscode/*
+!.vscode/launch.json
+!.vscode/settings.json
 
 # Local-only planning docs
 REFACTOR_PLAN.md
@@ -18,3 +20,7 @@ ROADMAP.md
 
 # Local-only dev seed data
 Backend/demo/seed/
+
+# JVM crash dumps
+hs_err_pid*.log
+replay_pid*.log
